@@ -1,10 +1,12 @@
 # Go-live steps
 
+All done: live since 2026-12-29. Kept as a record of how the site is set up.
+
 | # | Step | Who |
 | --- | --- | --- |
-| 1 | Done 2026-12-29: commit, create `sprywebtech-dev/melindaputman-site` and push | Claude (after approval) |
-| 2 | Done 2026-12-29: create D1 `melindaputman-leads`, put its ID in `wrangler.jsonc`, run `npm run db:migrate` | Claude |
-| 3 | Done 2026-12-29: create R2 bucket `melindaputman-media` and upload `exports/media/for-exodus-to-peace.mp4` | Claude |
+| 1 | commit, create `sprywebtech-dev/melindaputman-site` and push | Claude (after approval) |
+| 2 | create D1 `melindaputman-leads`, put its ID in `wrangler.jsonc`, run `npm run db:migrate` | Claude |
+| 3 | create R2 bucket `melindaputman-media` and upload `exports/media/for-exodus-to-peace.mp4` | Claude |
 | 4 | R2 bucket → Settings → Custom Domains → `media.melindaputman.music`, then check that the video plays | User |
 | 5 | Workers & Pages → Import `melindaputman-site`; Worker name `melindaputman`, build `npm run build`, deploy `npx wrangler deploy` | User |
 | 6 | Secrets `BREVO_API_KEY` and `FORM_RECIPIENTS` (dashboard or a separate terminal) | User |
