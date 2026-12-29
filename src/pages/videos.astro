@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import VideoList from '../components/sections/VideoList.astro';
+---
+<BaseLayout title="Videos - Melinda Putman Music" description="Watch Melinda Putman: the video for Exodus To Peace and her Bluechair Chronicles video.">
+  <HeroSection fill>
+    <h1 class="section-title title">Videos</h1>
+    <VideoList large />
+  </HeroSection>
+</BaseLayout>
+
+<style>
+  .title { margin-bottom: 30px; }
+</style>

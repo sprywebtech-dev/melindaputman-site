@@ -1,0 +1,99 @@
+---
+/**
+ * Form that posts to /forms/submit/, handled by the Cloudflare Worker in worker/index.js (emails the message
+ * through Brevo and saves it to D1). src/scripts/forms.ts sends it in the background; without JavaScript it posts
+ * normally and the Worker redirects to /thank-you/. Labels are for screen readers; placeholders show instead.
+ * Cloudflare Turnstile: when TURNSTILE_SITEKEY (src/data/site.ts) is set, the form gets an invisible widget
+ * (action "contact"); forms.ts renders it and the Worker verifies the token. Empty until go-live.
+ */
+import Icon, { type IconName } from './Icon.astro';
+import { TURNSTILE_SITEKEY } from '../../data/site';
+
+/** PUBLIC_TURNSTILE_SITEKEY overrides it for local tests with Cloudflare's test keys. */
+const turnstileSitekey = (import.meta.env.PUBLIC_TURNSTILE_SITEKEY as string | undefined) || TURNSTILE_SITEKEY;
+
+export type Field = {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'textarea';
+  placeholder?: string;
+  required?: boolean;
+  autocomplete?: string;
+};
+
+interface Props {
+  id: string;
+  formName: string;
+  fields: Field[];
+  submitLabel: string;
+  submitIcon?: IconName;
+  success?: string;
+}
+const { id, formName, fields, submitLabel, submitIcon, success = 'Your message has been received!' } = Astro.props;
+---
+<form id={id} class="form" method="post" action="/forms/submit/" data-form-name={formName} data-success={success}>
+  {fields.map((f) => {
+    const common = { id: `${id}-${f.name}`, name: f.name, placeholder: f.placeholder, required: f.required };
+    return (
+      <div class:list={['form__field', { 'form__field--wide': f.type === 'textarea' }]}>
+        <label class="sr-only" for={common.id}>{f.label}{f.required && ' (required)'}</label>
+        {f.type === 'textarea'
+          ? <textarea class="form__input" {...common} />
+          : <input class="form__input" type={f.type ?? 'text'} autocomplete={f.autocomplete as any} {...common} />}
+      </div>
+    );
+  })}
+  <input type="hidden" name="form_name" value={formName} />
+  <input type="hidden" name="page_url" value={Astro.url.pathname} data-page-url />
+  <input type="hidden" name="started_at" value="" data-started-at />
+  <input class="form__hp" type="text" name="swt_hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  {turnstileSitekey && <div class="form__turnstile" data-turnstile data-sitekey={turnstileSitekey} data-action="contact" />}
+  {turnstileSitekey && <noscript><p class="form__field--wide">Please turn on JavaScript to send this form.</p></noscript>}
+  <button class="form__submit" type="submit">{submitLabel}{submitIcon && <Icon name={submitIcon} size="0.9em" />}</button>
+</form>
+
+<script>
+  import '../../scripts/forms.ts';
+</script>
+
+<style>
+  .form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 800px; }
+  .form__field--wide, .form__turnstile, .form :global(.form__message) { grid-column: 1 / -1; }
+  .form__input {
+    display: block;
+    width: 100%;
+    height: 46px;
+    padding: 12px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 3px;
+    background: #fff;
+    color: #000;
+    line-height: 1;
+  }
+  .form__input::placeholder { color: #6b7280; opacity: 1; }
+  textarea.form__input { height: auto; min-height: 100px; line-height: 1.4; resize: vertical; }
+  .form__hp { position: absolute; left: -9999px; }
+  .form__turnstile:empty { display: none; }
+  .form__submit {
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    padding: 14px 24px;
+    border: 2px solid #fff;
+    border-radius: 3px;
+    background: transparent;
+    color: #fff;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 300ms, color 300ms;
+  }
+  .form__submit:hover { background: #fff; color: #000; }
+  .form__submit[disabled] { opacity: 0.6; cursor: default; }
+  .form__submit :global(svg) { margin-inline: 4px; }
+  .form :global(.form__message) { padding: 12px 16px; border-radius: 3px; background: #d1fae5; color: #065f46; }
+  .form :global(.form__message--error) { background: #fee2e2; color: #991b1b; }
+  @media (max-width: 767px) {
+    .form { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

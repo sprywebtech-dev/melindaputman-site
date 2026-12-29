@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import VideoList from '../components/sections/VideoList.astro';
+import SongCard from '../components/cards/SongCard.astro';
+import AlbumCard from '../components/cards/AlbumCard.astro';
+import ProductRow from '../components/cards/ProductRow.astro';
+import { ALBUMS, PRODUCTS, SONGS } from '../data/catalog';
+
+const facts = [
+  ['Location:', 'Iowa, United States'],
+  ['Activity:', '1992 - 2026'],
+  ['Language:', 'English'],
+];
+---
+<BaseLayout title="Melinda Putman Music" description="Ambient, Classical, Instrumental, Lounge, New Age">
+  <HeroSection class="home-page">
+    <h2 class="section-title">About</h2>
+    <div class="about">
+      <p class="about__text">Melinda Putman, is an American Pianist, who composes meditative, classical pop, modern classical, new age music, that transcends and moves listeners through thought inspiring piano music. With 3 released Cd's, each one is a collection of beautiful medicinal piano solos.</p>
+      <dl class="facts">
+        {facts.map(([label, value]) => <div class="facts__row"><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </div>
+
+    <div class="overview">
+      <div class="overview__music">
+        <h2 class="section-title">Songs</h2>
+        <div class="songs">{SONGS.map((song) => <SongCard song={song} />)}</div>
+        <h2 class="section-title">Albums</h2>
+        <div class="albums">{ALBUMS.map((album) => <AlbumCard album={album} />)}</div>
+      </div>
+      <div class="overview__side">
+        <h2 class="section-title">Videos</h2>
+        <VideoList />
+        <h2 class="section-title">Shop</h2>
+        <div class="shop">{PRODUCTS.map((product) => <ProductRow product={product} />)}</div>
+      </div>
+    </div>
+  </HeroSection>
+</BaseLayout>
+
+<style>
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; color: #fff; font-size: 14px; }
+  .about__text { max-width: 492px; }
+  .facts { display: grid; gap: 10px; width: 317px; max-width: 100%; margin-bottom: 50px; align-self: start; }
+  .facts__row { display: flex; justify-content: space-between; }
+  .facts dt { color: var(--color-label); }
+
+  .overview { display: flex; border-top: 4px solid var(--color-line); }
+  .overview__music { width: 62.88%; padding: 40px 40px 0 0; border-right: 4px solid var(--color-line); }
+  .overview__side { width: 37.12%; padding: 40px 0 0 40px; }
+  .songs { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 50px; }
+  .albums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .shop { display: grid; gap: 5px; margin-bottom: 50px; }
+
+  @media (max-width: 1119px) {
+    .about { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 1023px) {
+    .overview { flex-direction: column; }
+    .overview__music, .overview__side { width: 100%; }
+    .overview__side { padding-left: 0; }
+  }
+  @media (max-width: 767px) {
+    :global(.home-page .hero__content) { padding-top: 350px; }
+    .songs { grid-template-columns: 1fr; }
+    .albums { grid-template-columns: 1fr 1fr; }
+  }
+</style>

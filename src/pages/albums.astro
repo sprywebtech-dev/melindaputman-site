@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import AlbumCard from '../components/cards/AlbumCard.astro';
+import { ALBUMS } from '../data/catalog';
+---
+<BaseLayout title="Albums - Melinda Putman Music" description="Solo piano albums by pianist and composer Melinda Putman: Sunset Moon, Exodus To Peace and Opus No. 2 Continuum.">
+  <HeroSection fill>
+    <h1 class="section-title">Albums</h1>
+    <div class="albums">{ALBUMS.map((album) => <AlbumCard album={album} />)}</div>
+  </HeroSection>
+</BaseLayout>
+
+<style>
+  .albums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; max-width: 800px; }
+  @media (max-width: 1023px) {
+    .albums { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .albums { grid-template-columns: 1fr 1fr; }
+  }
+</style>

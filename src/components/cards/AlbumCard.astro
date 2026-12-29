@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import type { Album } from '../../data/catalog';
+interface Props { album: Album }
+const { album } = Astro.props;
+---
+<article class="album">
+  <a href={album.href}><Image class="album__cover" src={album.cover.src} alt={album.cover.alt} width={144} height={144} densities={[1, 2]} /></a>
+  <a class="album__link" href={album.href}><h3 class="album__title">{album.title}</h3></a>
+  <p>{album.artist}</p>
+  {album.role && <p>{album.role}</p>}
+  {album.year && <p class="album__year">{album.year}</p>}
+</article>
+
+<style>
+  .album { max-width: 144px; font-size: var(--text-small); }
+  .album__cover { margin-bottom: 15px; }
+  .album__link { display: block; }
+  .album__year { margin-bottom: 5px; }
+  .album__title { margin-bottom: 2px; font-size: inherit; }
+</style>

@@ -1,0 +1,20 @@
+---
+/** Compact shop item for the homepage. */
+import { Image } from 'astro:assets';
+import type { Product } from '../../data/catalog';
+interface Props { product: Product }
+const { product } = Astro.props;
+---
+<article class="product-row">
+  <a href={product.href}><Image src={product.cover.src} alt={product.cover.alt} width={55} height={55} densities={[1, 2]} /></a>
+  <div>
+    <a href={product.href}><h3 class="item-title">{product.title}</h3></a>
+    <a class="product-row__price" href={product.href}>$ {product.price}</a>
+  </div>
+</article>
+
+<style>
+  .product-row { display: flex; align-items: center; gap: 15px; padding: 5px 20px 5px 0; }
+  .product-row img { flex: none; width: 55px; max-width: none; }
+  .product-row__price { display: block; width: fit-content; font-size: var(--text-small); }
+</style>

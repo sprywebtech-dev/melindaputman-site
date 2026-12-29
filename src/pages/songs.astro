@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import SongCard from '../components/cards/SongCard.astro';
+import { SONGS } from '../data/catalog';
+---
+<BaseLayout title="Songs - Melinda Putman Music" description="Listen to piano songs by Melinda Putman on Spotify: Sunset Moon, Piano Peace, Essential and Exodus to Peace.">
+  <HeroSection class="songs-page">
+    <h1 class="section-title">Songs</h1>
+    <div class="songs">{SONGS.map((song) => <SongCard song={song} />)}</div>
+  </HeroSection>
+</BaseLayout>
+
+<style>
+  .songs { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 50px; }
+  @media (max-width: 479px) {
+    :global(.songs-page .hero__content) { padding-bottom: 0; }
+  }
+  @media (max-width: 767px) {
+    .songs { grid-template-columns: 1fr; }
+  }
+</style>

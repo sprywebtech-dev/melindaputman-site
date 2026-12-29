@@ -1,0 +1,75 @@
+---
+/**
+ * Video thumbnails; each opens its popup (src/scripts/videos.ts). Without JavaScript the link opens the video itself.
+ * `large` = the Videos page; small = the homepage.
+ */
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import { VIDEOS } from '../../data/catalog';
+
+interface Props { large?: boolean }
+const { large = false } = Astro.props;
+const Title = large ? 'h2' : 'h3';
+const size = large ? { width: 221, height: 124 } : { width: 55, height: 55 };
+const link = (v: (typeof VIDEOS)[number]) => v.file ?? `https://www.youtube.com/watch?v=${v.youtube}`;
+---
+<div class:list={['videos', { 'videos--large': large }]}>
+  {VIDEOS.map((video) => (
+    <article class="video">
+      <a class="video__thumb" href={link(video)} data-video={video.id} aria-label={`Play ${video.title}`}>
+        <Image src={video.poster} alt="Video Poster" {...size} fit="cover" densities={[1, 2]} />
+        <Icon class="video__play" name="play" size={large ? 50 : 30} />
+      </a>
+      <a href={link(video)} data-video={video.id}><Title class="item-title">{video.title}</Title></a>
+    </article>
+  ))}
+</div>
+
+{VIDEOS.map((video) => (
+  <dialog class="popup" id={`video-${video.id}`} aria-label={video.title} data-youtube={video.youtube}>
+    <div class="popup__frame">
+      {video.file && <video src={video.file} controls controlslist="nodownload" playsinline preload="none" data-poster={video.poster.src} />}
+    </div>
+    <button class="popup__close" type="button" aria-label="Close video"><Icon name="close" size={20} /></button>
+  </dialog>
+))}
+
+<script>
+  import '../../scripts/videos.ts';
+</script>
+
+<style>
+  .videos { margin-bottom: 40px; }
+  .video { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+  .video:last-child { margin-bottom: 0; }
+  .video__thumb { position: relative; flex: none; }
+  .videos--large .video__thumb { flex: 0 1 221px; }
+  .video__thumb :global(.video__play) { position: absolute; top: 50%; left: 50%; translate: -50% -50%; color: #fff; }
+
+  .popup {
+    width: min(750px, 100vw);
+    max-width: none;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: var(--color-bg);
+  }
+  .popup::backdrop { background: rgb(0 0 0 / 0.75); }
+  .popup__frame { aspect-ratio: 16 / 9; }
+  .popup__frame > :global(*) { display: block; width: 100%; height: 100%; border: 0; }
+  .popup__close {
+    position: absolute;
+    top: -28px;
+    right: -33px;
+    padding: 6px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.74);
+    color: #000;
+    cursor: pointer;
+  }
+  /* The original close button was off-screen on phones. */
+  @media (max-width: 830px) {
+    .popup__close { top: -42px; right: 8px; }
+  }
+</style>

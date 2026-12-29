@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import Form from '../components/ui/Form.astro';
+import { CONTACT_FORM } from '../data/forms';
+---
+<BaseLayout title="Contact Me - Melinda Putman Music" description="Send a message to Melinda Putman, pianist and composer in Iowa, United States.">
+  <HeroSection fill>
+    <h1 class="section-title">Contact</h1>
+    <Form id="contact-form" {...CONTACT_FORM} submitLabel="Submit" submitIcon="send" />
+  </HeroSection>
+</BaseLayout>
+

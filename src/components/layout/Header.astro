@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../../assets/images/melinda-putman.webp';
+import { MENU, SITE, STREAMING } from '../../data/site';
+
+/** The artist name is the page's h1 on the homepage only; other pages have their own h1. */
+interface Props { nameTag: 'h1' | 'p' }
+const { nameTag: Name } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<header class="header">
+  <div class="header__inner">
+    <div class="header__profile">
+      <a class="header__photo" href="/"><Image src={portrait} alt="Melinda Putman" width={150} height={150} densities={[1, 2]} loading="eager" /></a>
+      <div class="header__intro">
+        <a href="/"><Name class="header__name">{SITE.artist}</Name></a>
+        <p class="header__tagline">{SITE.tagline}</p>
+        <ul class="header__streaming">
+          {STREAMING.map(({ label, href, icon: Logo }) => (
+            <li><a href={href} aria-label={`${SITE.artist} on ${label}`}><Logo width={41} height={41} aria-hidden="true" /></a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <nav class="menu" aria-label="Main">
+      <ul class="menu__list">
+        {MENU.map((item) => (
+          <li><a class="menu__link" href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header { position: absolute; inset: 0 0 auto; z-index: 5; }
+  .header__inner {
+    display: flex;
+    flex-direction: column;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: 100px var(--gutter) 20px;
+  }
+  .header__profile { display: flex; gap: 40px; }
+  .header__photo img { width: 150px; border-radius: 50%; }
+  .header__name { margin-bottom: 9px; color: #fff; font-size: 2.5rem; font-weight: 600; line-height: 1.2; }
+  .header__tagline { margin-bottom: 15px; color: #fff; font-size: 14px; }
+  .header__streaming { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 60px; }
+  .header__streaming a { display: block; border-radius: 50%; transition: transform 300ms, opacity 300ms; }
+  .header__streaming a:hover { transform: scale(1.1); opacity: 0.8; }
+
+  /* On wide screens the menu starts 25px in from the photo, as in the original. */
+  .menu { padding-left: 25px; }
+  .menu__list { display: flex; gap: 15px; }
+  .menu__link {
+    position: relative;
+    display: block;
+    padding: 20px 5px 15px;
+    color: var(--color-text);
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1;
+    transition: color 300ms;
+  }
+  .menu__link:hover, .menu__link[aria-current] { color: #fff; }
+  .menu__link[aria-current]::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: #fff; }
+
+  @media (max-width: 1119px) {
+    .header__inner { align-items: center; }
+  }
+  @media (max-width: 767px) {
+    .header__profile { align-items: center; gap: 20px; }
+    .header__photo img { width: 100px; }
+    .header__name { font-size: 1.8rem; }
+    .header__streaming { margin-bottom: 15px; }
+    .menu { padding-left: 0; }
+  }
+  @media (max-width: 479px) {
+    .header__inner { padding-top: 25px; }
+    .header__profile { flex-direction: column; gap: 5px; text-align: center; }
+    .header__streaming { justify-content: center; }
+    /* The original menu was wider than the phone screen; this keeps all six items visible. */
+    .menu { width: 100%; }
+    .menu__list { justify-content: space-between; gap: 0; }
+    .menu__link { padding: 20px 2px 10px; font-size: clamp(0.8rem, 4vw, 1rem); }
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+/**
+ * Page body on the piano photo. The photo fades into the page colour the same way on every page,
+ * whatever the page's length or the window's width.
+ * `fill` = at least as tall as the window, for pages with little content.
+ */
+import { Image } from 'astro:assets';
+import piano from '../../assets/images/piano-sunset.webp';
+
+interface Props { fill?: boolean; class?: string }
+const { fill = false, class: className } = Astro.props;
+---
+<section class:list={['hero', { 'hero--fill': fill }, className]}>
+  <div class="hero__photo"><Image src={piano} alt="" widths={[480, 800, 1224]} sizes="100vw" loading="eager" fetchpriority="high" /></div>
+  <div class="container hero__content"><slot /></div>
+</section>
+
+<style>
+  .hero { position: relative; margin-bottom: 100px; }
+  .hero__photo { position: absolute; inset: 0 0 auto; }
+  .hero__photo :global(img) { width: 100%; }
+  .hero__photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 43px, var(--color-bg) min(100%, 500px));
+  }
+  .hero__content { position: relative; padding-block: 400px 100px; }
+  .hero--fill .hero__content { min-height: 100vh; }
+</style>
