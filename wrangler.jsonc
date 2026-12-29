@@ -17,9 +17,9 @@
     "FROM_EMAIL": "noreply@melindaputman.music",
     "FROM_NAME": "Melinda Putman Music Website",
     "SUBJECT": "New Message - Melinda Putman Music",
-    // Cloudflare Turnstile: leave empty until go-live (turns it off). At go-live set "melindaputman.music,www.melindaputman.music"
-    // (the widget's hostnames) together with TURNSTILE_SITEKEY in src/data/site.ts and the TURNSTILE_SECRET secret.
-    "TURNSTILE_HOSTNAMES": ""
+    // Cloudflare Turnstile: hostnames the form may be sent from. Empty turns the check off. Works together with
+    // TURNSTILE_SITEKEY in src/data/site.ts and the TURNSTILE_SECRET secret.
+    "TURNSTILE_HOSTNAMES": "melindaputman.music,www.melindaputman.music"
   },
   // Secrets (set with `npx wrangler secret put NAME`, never in this file): BREVO_API_KEY, FORM_RECIPIENTS, TURNSTILE_SECRET
   "d1_databases": [

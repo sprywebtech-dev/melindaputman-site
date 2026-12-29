@@ -14,8 +14,8 @@ export const SITE = {
   url: 'https://melindaputman.music',
 };
 
-/** Cloudflare Turnstile site key: empty (off) until go-live, see docs/DEPLOYMENT.md. */
-export const TURNSTILE_SITEKEY = '';
+/** Cloudflare Turnstile site key (public). The secret is the Worker's TURNSTILE_SECRET. */
+export const TURNSTILE_SITEKEY = '0x4AAAAAAHHiqNTf4JgGNti0';
 
 /** Files over 25 MiB live in the R2 bucket "melindaputman-media", public at this address. */
 export const MEDIA_URL = 'https://media.melindaputman.music';
