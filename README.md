@@ -4,7 +4,7 @@ Site for Melinda Putman, pianist and composer. Built with Astro, hosted on Cloud
 
 ## Edit content
 
-- **Songs, albums, videos and shop items:** `src/data/catalog.ts` (order in the file = order on the site). Cover images go in `src/assets/images/`.
+- **Songs, videos and albums (with the stores in each Buy menu):** `src/data/catalog.ts` (order in the file = order on the site). Cover images go in `src/assets/images/`.
 - **Menu, tagline and streaming links:** `src/data/site.ts`
 - **About text and facts:** `src/pages/index.astro`
 - **Old WordPress addresses (301s):** `public/_redirects`

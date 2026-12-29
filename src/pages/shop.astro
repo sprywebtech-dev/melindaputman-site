@@ -2,12 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/sections/HeroSection.astro';
 import ProductCard from '../components/cards/ProductCard.astro';
-import { PRODUCTS } from '../data/catalog';
+import { ALBUMS } from '../data/catalog';
 ---
 <BaseLayout title="Shop - Melinda Putman Music" description="Buy Melinda Putman piano CDs and downloads from Amazon, Spinney Media, Walmart and eBay.">
   <HeroSection>
     <h1 class="section-title">Shop</h1>
-    <div class="products">{PRODUCTS.map((product, i) => <ProductCard product={product} eager={i < 3} />)}</div>
+    <div class="products">{ALBUMS.map((album) => <ProductCard album={album} />)}</div>
   </HeroSection>
 </BaseLayout>
 

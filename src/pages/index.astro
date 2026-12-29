@@ -5,7 +5,7 @@ import VideoList from '../components/sections/VideoList.astro';
 import SongCard from '../components/cards/SongCard.astro';
 import AlbumCard from '../components/cards/AlbumCard.astro';
 import ProductRow from '../components/cards/ProductRow.astro';
-import { ALBUMS, PRODUCTS, SONGS } from '../data/catalog';
+import { ALBUMS, SONGS } from '../data/catalog';
 
 const facts = [
   ['Location:', 'Iowa, United States'],
@@ -34,7 +34,7 @@ const facts = [
         <h2 class="section-title">Videos</h2>
         <VideoList />
         <h2 class="section-title">Shop</h2>
-        <div class="shop">{PRODUCTS.map((product) => <ProductRow product={product} />)}</div>
+        <div class="shop">{ALBUMS.map((album) => <ProductRow album={album} />)}</div>
       </div>
     </div>
   </HeroSection>
@@ -51,8 +51,8 @@ const facts = [
   .overview__music { width: 62.88%; padding: 40px 40px 0 0; border-right: 4px solid var(--color-line); }
   .overview__side { width: 37.12%; padding: 40px 0 0 40px; }
   .songs { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 50px; }
-  .albums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-  .shop { display: grid; gap: 5px; margin-bottom: 50px; }
+  .albums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .shop { display: grid; gap: 15px; margin-bottom: 50px; }
 
   @media (max-width: 1119px) {
     .about { grid-template-columns: minmax(0, 1fr); }

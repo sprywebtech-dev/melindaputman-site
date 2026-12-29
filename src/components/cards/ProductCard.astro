@@ -1,23 +1,22 @@
 ---
-/** Large shop item for the Shop page. */
+/** Large shop item for the Shop page: cover, title and Buy menu. */
 import { Image } from 'astro:assets';
-import type { Product } from '../../data/catalog';
-interface Props { product: Product; eager?: boolean }
-const { product, eager = false } = Astro.props;
+import BuyMenu from '../ui/BuyMenu.astro';
+import type { Album } from '../../data/catalog';
+interface Props { album: Album }
+const { album } = Astro.props;
 ---
 <article class="product">
-  <a href={product.href}><Image class="product__cover" src={product.cover.src} alt={product.cover.alt} width={264} height={264} densities={[1, 1.5]} loading={eager ? 'eager' : 'lazy'} /></a>
+  <Image class="product__cover" src={album.cover.src} alt={album.cover.alt} width={264} height={264} densities={[1, 1.5]} loading="eager" />
   <div class="product__text">
-    <a class="product__link" href={product.href}><h2 class="item-title product__title">{product.title}</h2></a>
-    <a class="product__price" href={product.href}>{product.price}</a>
+    <h2 class="item-title product__title">{album.title}</h2>
+    <BuyMenu album={album} />
   </div>
 </article>
 
 <style>
   .product { width: 280px; max-width: 100%; padding: 5px 5px 20px; border: 1px solid #d9d9d9; background: var(--color-card); }
   .product__cover { margin: 0 auto 10px; }
-  .product__text { padding-left: 5px; color: #fff; }
-  .product__link { display: block; margin-bottom: 5px; }
-  .product__title { font-weight: 400; }
-  .product__price { display: block; width: fit-content; font-size: var(--text-small); }
+  .product__text { padding-left: 5px; }
+  .product__title { margin-bottom: 12px; font-weight: 400; }
 </style>
