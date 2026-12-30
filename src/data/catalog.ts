@@ -41,11 +41,10 @@ export const ALBUMS: Album[] = [
     ],
   },
   {
-    title: 'Exodus To Peace', artist: 'Melinda Putman', role: 'Pianist/Composer', cover: COVERS.exodus,
+    title: 'Exodus To Peace', artist: 'Melinda Putman', role: 'Pianist/Composer', year: 2022, cover: COVERS.exodus,
     href: 'https://melindaputman.hearnow.com/exodus-to-peace',
     buy: [
-      // This link opens Spinney Media's page with all three CDs.
-      { store: 'Spinney Media', format: 'CD (page lists all three CDs)', price: '12.00', href: 'https://store.spinneymedia.com/collections/melinda-putman?_pos=1&_psq=melinda+putman&_ss=e&_v=1.0' },
+      { store: 'Spinney Media', format: 'CD', price: '10.00', href: 'https://store.spinneymedia.com/products/melinda-putman-exodus-to-peace-cd' },
       { store: 'Walmart', format: 'CD', price: '17.00', href: 'https://www.walmart.com/ip/Melinda-Putman-Exodus-To-Peace-CD/17709256586?classType=REGULAR&from=/search' },
     ],
   },
