@@ -5,6 +5,8 @@
 /mp_product/*            /shop/    301
 /melinda-putman/         /         301
 /melinda-putman          /         301
+/overview/               /         301
+/overview                /         301
 /hello-world/            /         301
 /hello-world             /         301
 /category/*              /         301
