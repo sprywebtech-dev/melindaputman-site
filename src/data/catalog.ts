@@ -76,7 +76,7 @@ export type Offer = { store: string; format: string; price: string; href: string
 export type Album = { title: string; artist: string; role?: string; year?: number; href: string; cover: Cover; listen: Listen[]; buy: Offer[] };
 export const ALBUMS: Album[] = [
   {
-    title: 'Sunset Moon', artist: 'Melinda Putman', role: 'Pianist/Composer', year: 2019, cover: COVERS.sunsetMoon,
+    title: 'Sunset Moon', artist: 'Melinda Putman', role: 'Pianist/Composer', year: 2018, cover: COVERS.sunsetMoon,
     href: 'https://melindaputman.hearnow.com/sunset-moon',
     listen: [
       { service: 'Spotify', href: 'https://open.spotify.com/album/4Ts8m5yIy2EfOlUotnCFTG' },
