@@ -1,19 +1,24 @@
 ---
 import { Image } from 'astro:assets';
+import ListenMenu from '../ui/ListenMenu.astro';
 import type { Song } from '../../data/catalog';
 interface Props { song: Song }
 const { song } = Astro.props;
 ---
 <article class="song">
   <a href={song.href}><Image src={song.cover.src} alt={song.cover.alt} width={55} height={55} densities={[1, 2]} /></a>
-  <div>
+  <div class="song__text">
     <a class="song__link" href={song.href}><h3 class="item-title">{song.title}</h3></a>
     <p>{song.artist}</p>
   </div>
+  <div class="song__listen"><ListenMenu item={song} /></div>
 </article>
 
 <style>
   .song { display: flex; align-items: center; gap: 15px; padding: 5px 15px 5px 0; }
   .song img { flex: none; }
+  /* Fixed text width, so the Listen links line up under each other. */
+  .song__text { min-width: 125px; }
+  .song__listen { margin-left: 10px; }
   .song__link { display: block; width: fit-content; }
 </style>

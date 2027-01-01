@@ -6,6 +6,8 @@ import YouTube from '../assets/icons/youtube.svg';
 import AppleMusic from '../assets/icons/apple-music.svg';
 import Deezer from '../assets/icons/deezer.svg';
 import AmazonMusic from '../assets/icons/amazon-music.svg';
+import IHeart from '../assets/icons/iheart.svg';
+import Pandora from '../assets/icons/pandora.svg';
 
 export const SITE = {
   name: 'Melinda Putman Music',
@@ -36,4 +38,6 @@ export const STREAMING: { label: string; href: string; icon: AstroComponentFacto
   { label: 'Apple Music', href: 'https://music.apple.com/us/artist/melinda-putman/1442647234', icon: AppleMusic as never },
   { label: 'Deezer', href: 'https://www.deezer.com/us/artist/55589982?deferredFl=1&utm_campaign=artist&utm_source=google&utm_medium=organic', icon: Deezer as never },
   { label: 'Amazon Music', href: 'https://music.amazon.com/artists/B07L6TJ86V/melinda-putman', icon: AmazonMusic as never },
+  { label: 'iHeart', href: 'https://www.iheart.com/artist/melinda-putman-33888620/', icon: IHeart as never },
+  { label: 'Pandora', href: 'https://www.pandora.com/artist/melinda-putman/ARZhvrJf53X6Kw6', icon: Pandora as never },
 ];

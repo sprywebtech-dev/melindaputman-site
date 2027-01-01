@@ -1,0 +1,9 @@
+---
+/** "Listen" text link that opens a list of the services streaming a song or album. */
+import LinkMenu from './LinkMenu.astro';
+import type { Album, Song } from '../../data/catalog';
+interface Props { item: Album | Song }
+const { item } = Astro.props;
+const options = item.listen.map(({ service, href }) => ({ name: service, href }));
+---
+<LinkMenu label="Listen" description={`Listen to ${item.title}: choose a service`} options={options} look="text" />

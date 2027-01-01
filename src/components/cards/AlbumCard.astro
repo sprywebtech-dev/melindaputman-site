@@ -1,10 +1,9 @@
 ---
 import { Image } from 'astro:assets';
-import BuyMenu from '../ui/BuyMenu.astro';
+import ListenMenu from '../ui/ListenMenu.astro';
 import type { Album } from '../../data/catalog';
-/** `buy` adds the Buy menu under the details. */
-interface Props { album: Album; buy?: boolean }
-const { album, buy = false } = Astro.props;
+interface Props { album: Album }
+const { album } = Astro.props;
 ---
 <article class="album">
   <a href={album.href}><Image class="album__cover" src={album.cover.src} alt={album.cover.alt} width={220} height={220} densities={[1, 1.7]} /></a>
@@ -12,14 +11,14 @@ const { album, buy = false } = Astro.props;
   <p>{album.artist}</p>
   {album.role && <p>{album.role}</p>}
   {album.year && <p class="album__year">{album.year}</p>}
-  {buy && <div class="album__buy"><BuyMenu album={album} /></div>}
+  <div class="album__listen"><ListenMenu item={album} /></div>
 </article>
 
 <style>
   .album { max-width: 220px; font-size: var(--text-small); }
   .album__cover { margin-bottom: 15px; }
   .album__link { display: block; }
-  .album__buy { margin-top: 12px; font-size: 1rem; }
+  .album__listen { margin-top: 8px; font-size: 1rem; }
   .album__year { margin-bottom: 5px; }
   .album__title { margin-bottom: 2px; font-size: inherit; }
 </style>

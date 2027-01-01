@@ -1,0 +1,91 @@
+---
+/** A button or text link that opens a list of outside links. Works without JavaScript; the script adds closing. */
+import Icon from './Icon.astro';
+export type Option = { name: string; href: string; note?: string; value?: string };
+interface Props { label: string; description: string; options: Option[]; look?: 'button' | 'text' }
+const { label, description, options, look = 'button' } = Astro.props;
+---
+<details class="link-menu" data-link-menu name="link-menu">
+  <summary class:list={['link-menu__trigger', `link-menu__trigger--${look}`]} aria-label={description}>{label}<Icon class="link-menu__arrow" name="chevron" size={look === 'text' ? 18 : 20} /></summary>
+  <ul class:list={['link-menu__menu', `link-menu__menu--${look}`]}>
+    {options.map(({ name, href, note, value }) => (
+      <li>
+        <a class="link-menu__option" href={href}>
+          <span><strong class="link-menu__name">{name}</strong>{note && <span class="link-menu__note">{note}</span>}</span>
+          {value && <span>{value}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<script>
+  const menus = document.querySelectorAll<HTMLDetailsElement>('details[data-link-menu]');
+  document.addEventListener('click', (event) => {
+    menus.forEach((menu) => {
+      const target = event.target as Element;
+      if (menu.open && (!menu.contains(target) || target.closest('.link-menu__option'))) menu.open = false;
+    });
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    menus.forEach((menu) => {
+      if (!menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+  });
+  menus.forEach((menu) => {
+    menu.addEventListener('toggle', () => {
+      const list = menu.querySelector<HTMLElement>('.link-menu__menu');
+      if (!list || !menu.open) return;
+      // Keep the menu inside the window: shift it left when it would run off the right edge.
+      list.style.left = '0';
+      const over = list.getBoundingClientRect().right - (document.documentElement.clientWidth - 12);
+      if (over > 0) list.style.left = `${-over}px`;
+      list.scrollIntoView({ block: 'nearest' });
+    });
+  });
+</script>
+
+<style>
+  .link-menu { position: relative; width: fit-content; }
+  .link-menu[open] { z-index: 4; }
+  .link-menu__trigger {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #fff;
+    font-weight: 500;
+    line-height: 1;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 300ms, color 300ms;
+  }
+  .link-menu__trigger--button { padding: 9px 12px 9px 18px; border: 2px solid #fff; border-radius: 3px; }
+  .link-menu__trigger--text { gap: 1px; padding-block: 6px; font-size: 0.9rem; }
+  .link-menu__trigger--text:hover, .link-menu[open] .link-menu__trigger--text { text-decoration: underline; text-underline-offset: 4px; }
+  .link-menu__trigger::-webkit-details-marker { display: none; }
+  .link-menu__trigger--button:hover, .link-menu[open] .link-menu__trigger--button { background: #fff; color: #000; }
+  .link-menu__trigger :global(.link-menu__arrow) { transition: rotate 200ms; }
+  .link-menu[open] .link-menu__trigger :global(.link-menu__arrow) { rotate: 180deg; }
+
+  .link-menu__menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: min(290px, calc(100vw - 24px));
+    border: 1px solid #d9d9d9;
+    border-radius: 3px;
+    background: var(--color-card);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.6);
+    scroll-margin: 12px;
+  }
+  .link-menu__menu--text { width: 190px; }
+  .link-menu__menu li + li { border-top: 1px solid #333; }
+  .link-menu__option { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; color: #fff; transition: background-color 200ms; }
+  .link-menu__option:hover, .link-menu__option:focus-visible { background: #2a2a2a; }
+  .link-menu__name { display: block; font-weight: 600; line-height: 1.2; }
+  .link-menu__note { color: var(--color-text); font-size: var(--text-small); }
+</style>

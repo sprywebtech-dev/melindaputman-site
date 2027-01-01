@@ -78,7 +78,8 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
   @media (max-width: 479px) {
     .header__inner { padding-top: 25px; }
     .header__profile { flex-direction: column; gap: 5px; text-align: center; }
-    .header__streaming { justify-content: center; }
+    /* Two even rows of four icons. */
+    .header__streaming { justify-content: center; max-width: 200px; margin-inline: auto; }
     /* The original menu was wider than the phone screen; this keeps all six items visible. */
     .menu { width: 100%; }
     .menu__list { justify-content: space-between; gap: 0; }
