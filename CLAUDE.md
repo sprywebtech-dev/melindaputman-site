@@ -8,3 +8,4 @@ Converted from WordPress (Breakdance) in December 2026. How to edit it: `README.
 - GA4 `G-ZBK0PDD282` runs through Cloudflare Zaraz. Search Console is verified by a DNS TXT record: do not delete it.
 - Turnstile protects the contact form and fails closed: an empty or wrong `TURNSTILE_SECRET` rejects every message. The form only works on melindaputman.music, not on workers.dev.
 - The original had no footer, so there is none here.
+- Outside links open in the **same tab**, so the browser's Back button returns to the site (owner's request, 2026-12-09 and 2027-01-01). This is an exception to the all-sites new-tab rule: do not add `src/middleware.ts` or `target="_blank"` here.
