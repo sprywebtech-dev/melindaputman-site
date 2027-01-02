@@ -9,3 +9,4 @@ Converted from WordPress (Breakdance) in December 2026. How to edit it: `README.
 - Turnstile protects the contact form and fails closed: an empty or wrong `TURNSTILE_SECRET` rejects every message. The form only works on melindaputman.music, not on workers.dev.
 - The original had no footer, so there is none here.
 - Outside links open in the **same tab**, so the browser's Back button returns to the site (owner's request, 2026-12-09 and 2027-01-01). This is an exception to the all-sites new-tab rule: do not add `src/middleware.ts` or `target="_blank"` here.
+- *Sunset Moon* is **2019**, its public release date, confirmed by Melinda (2027-01-02). Streaming sites show October 2018 because that is when it was added to them: do not "correct" it to 2018.
